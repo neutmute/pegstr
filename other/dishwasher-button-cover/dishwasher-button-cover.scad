@@ -17,7 +17,7 @@ tdc_inset      = 2;    // distance from outer edge to dimple centre
 magnet_d       = 6;    // magnet diameter
 magnet_depth   = 2.7;  // magnet pocket depth
 magnet_fit     = 0.2;  // radial clearance
-magnet_floor   = 1.5;  // solid floor below each pocket (pause-and-place layer)
+magnet_floor   = 1.5;  // solid floor below each pocket (pause-and-place layer); 0 = open pocket, glue magnets in after printing
 magnet_spacing = 80;   // degrees between adjacent magnets
 
 $fn = 64;
@@ -48,12 +48,13 @@ module top_cover() {
         square([outer_r, cover_t]);
 }
 
-// --- Vertical magnet pocket with solid floor ---
-// Opens from z = magnet_floor upward; printer pauses at that layer to insert magnets.
+// --- Vertical magnet pocket ---
+// magnet_floor > 0: opens from z = magnet_floor upward; printer pauses at the pocket top to insert magnets.
+// magnet_floor = 0: open on the panel face (z = 0), exactly magnet_depth deep; glue magnets in, no pause.
 module magnet_pocket(angle) {
     wall_centre_r = (inner_r + outer_r) / 2;
     rotate([0, 0, angle])
-    translate([wall_centre_r, 0, magnet_floor])
+    translate([wall_centre_r, 0, magnet_floor > 0 ? magnet_floor : -0.1])
     cylinder(d = magnet_d + magnet_fit * 2, h = magnet_depth + 0.1, $fn = 32);
 }
 
