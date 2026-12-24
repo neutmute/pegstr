@@ -5,7 +5,7 @@ Fork of https://github.com/MGX3D/pegstr, targeting [Rack It Pegboard ](https://r
 Rack It Properties
 
 1. 5mm holes, spaced 25mm apart
-2. Model pin and holes should be ~4.6mm. Must be less than 5mm or won't fit.
+2. Use 4.9mm for `hole_size`, `hook_size` and `pin_extra_len`, as in the later prints. Must be less than 5mm or won't fit. Some earlier presets use 4.0-4.8mm.
 
 
 ## Models
