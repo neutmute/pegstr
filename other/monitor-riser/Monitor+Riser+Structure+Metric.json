@@ -1,0 +1,14 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "print-room": {
+            "corner_radius": "3",
+            "frame_width": "8",
+            "inner_radius": "3",
+            "model_thickness": "30",
+            "overall_height": "91",
+            "slot_height": "20",
+            "slot_width": "257"
+        }
+    }
+}
